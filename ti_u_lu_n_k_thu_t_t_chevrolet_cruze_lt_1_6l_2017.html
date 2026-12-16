@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chevrolet Cruze LT 1.6L 2017 | Hồ sơ Kỹ thuật Ô tô - Ngô Minh Triết</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & JetBrains Mono cho thông số kỹ thuật -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        chevyGold: '#D4AF37',
+                        chevyGoldLight: '#F3D066',
+                        vluRed: '#C8102E',
+                        darkBg: '#0B0F19',
+                        darkCard: '#111827',
+                        darkBorder: '#1F2937'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nền lưới kỹ thuật (Blueprint Grid) */
+        .blueprint-bg {
+            background-color: #0B0F19;
+            background-image: 
+                linear-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+        }
+
+        /* Hiệu ứng thanh cuộn tùy chỉnh */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Animation luồng công suất */
+        @keyframes pulseFlow {
+            0%, 100% { opacity: 0.4; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+        .flow-active {
+            animation: pulseFlow 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-200 font-sans antialiased selection:bg-chevyGold selection:text-darkBg overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- 1. STICKY NAVBAR                                                      -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-darkBg/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Tiêu đề -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <!-- Biểu tượng Bowtie cách điệu kỹ thuật -->
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-slate-800 to-slate-900 border border-chevyGold/40 flex items-center justify-center shadow-inner group-hover:border-chevyGold transition-colors">
+                        <svg class="w-7 h-4 text-chevyGold" viewBox="0 0 100 40" fill="currentColor">
+                            <path d="M28 12 H40 V4 H60 V12 H72 L85 28 H60 V36 H40 V28 H15 L28 12 Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-mono uppercase tracking-wider text-chevyGold font-semibold">Technical Dossier</div>
+                        <div class="text-sm sm:text-base font-bold text-white tracking-tight">CHEVROLET CRUZE LT 2017</div>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#tong-quan" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chevyGold hover:bg-slate-800/60 transition">Tổng quan</a>
+                    <a href="#thong-so" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chevyGold hover:bg-slate-800/60 transition">Thông số kỹ thuật</a>
+                    <a href="#dong-co" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chevyGold hover:bg-slate-800/60 transition">Động cơ & Truyền lực</a>
+                    <a href="#khung-gam" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chevyGold hover:bg-slate-800/60 transition">Khung gầm & An toàn</a>
+                    <a href="#noi-that" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chevyGold hover:bg-slate-800/60 transition">Tiện nghi & Nội thất</a>
+                    <a href="#nganh-o-to" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chevyGold hover:bg-slate-800/60 transition">Tổng quan Ngành</a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Mở menu điều hướng" class="lg:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700/60">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#tong-quan" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-chevyGold">1. Tổng quan & Thị trường</a>
+            <a href="#thong-so" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-chevyGold">2. Thông số kỹ thuật & Kích thước</a>
+            <a href="#dong-co" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-chevyGold">3. Động cơ & Hệ thống Truyền lực</a>
+            <a href="#khung-gam" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-chevyGold">4. Khung gầm, Điện & An toàn</a>
+            <a href="#noi-that" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-chevyGold">5. Thân vỏ, Nội thất & Tiện nghi</a>
+            <a href="#nganh-o-to" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-chevyGold">6. Tổng quan Ngành & Kỹ sư Ô tô</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION                                                          -->
+    <!-- ===================================================================== -->
+    <section id="top" class="relative blueprint-bg border-b border-slate-800 overflow-hidden">
+        <!-- Hiệu ứng ánh sáng nền -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-chevyGold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-vluRed/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative z-10">
+            <!-- Thẻ nhận diện Học thuật - Đại học Văn Lang & Sinh viên -->
+            <div class="mb-8 rounded-2xl bg-gradient-to-r from-slate-900/95 via-slate-900/90 to-vluRed/20 border border-slate-700/80 p-4 sm:p-5 shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-4">
+                        <!-- Huy hiệu ĐH Văn Lang cách điệu -->
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-vluRed flex items-center justify-center text-white font-extrabold text-lg shadow-md border border-red-400/30">
+                            VLU
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-red-400">Trường Đại Học Văn Lang</span>
+                                <span class="text-slate-600">•</span>
+                                <span class="text-xs font-medium text-slate-300">Khoa Kỹ Thuật Ô Tô</span>
+                            </div>
+                            <p class="text-sm sm:text-base font-bold text-white mt-0.5">
+                                Sinh viên thực hiện: <span class="text-chevyGold">Ngô Minh Triết</span> 
+                                <span class="inline-block ml-1 px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 font-mono text-xs text-slate-200">MSSV: 2675102050650</span>
+                            </p>
+                            <p class="text-xs text-slate-400 mt-1">
+                                Ngành Công nghệ Kỹ thuật Ô tô | GVHD: <span class="text-slate-200 font-medium">Th.S Đoàn Thanh Sơn</span> | TP. Hồ Chí Minh, năm 2026
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-start md:self-center">
+                        <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-chevyGold/15 text-chevyGold border border-chevyGold/30">
+                            Tiểu luận Cuối kỳ
+                        </span>
+                        <span class="px-3 py-1.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                            Nền tảng J300 CKD
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tiêu đề chính & Minh họa Kỹ thuật -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-xs font-mono text-chevyGold">
+                        <span class="w-2 h-2 rounded-full bg-chevyGold animate-ping"></span>
+                        CHUYÊN ĐỀ PHÂN TÍCH KỸ THUẬT Ô TÔ DU LỊCH
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white leading-tight tracking-tight">
+                        NGHIÊN CỨU MẪU Ô TÔ DU LỊCH SỬ DỤNG ĐỘNG CƠ XĂNG TẠI VIỆT NAM: 
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-chevyGold via-chevyGoldLight to-amber-400 mt-1">
+                            CHEVROLET CRUZE LT 1.6L 2017
+                        </span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                        Phân tích toàn diện cấu tạo cơ khí, hệ thống động cơ xăng 1.6L DOHC (F16D3 / Ecotec), truyền lực hộp số sàn 5 cấp (5MT), kết cấu khung gầm Delta II, điện – điện tử thân xe, an toàn chủ động/bị động và vị thế phân khúc Sedan hạng C lắp ráp tại Việt Nam.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#dong-co" class="px-5 py-3 rounded-xl bg-chevyGold hover:bg-chevyGoldLight text-darkBg font-bold text-sm transition shadow-lg shadow-chevyGold/20 flex items-center gap-2">
+                            <span>Khám phá Hệ truyền lực</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                        </a>
+                        <a href="#thong-so" class="px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-white font-semibold text-sm border border-slate-700 transition">
+                            Xem Bản vẽ Kích thước
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bản vẽ Silhouette Sedan Chevrolet Cruze J300 SVG -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl bg-slate-900/80 border border-slate-700/80 p-6 shadow-2xl">
+                        <div class="flex justify-between items-center text-[11px] font-mono text-slate-400 mb-3">
+                            <span>MODEL: CRUZE LT (J300)</span>
+                            <span>C_d ≈ 0.352 | FWD</span>
+                        </div>
+                        <!-- SVG minh họa dáng Sedan Coupe-like Cruze -->
+                        <svg viewBox="0 0 520 210" class="w-full h-auto drop-shadow-[0_10px_20px_rgba(212,175,55,0.15)]">
+                            <!-- Đường mặt đất -->
+                            <line x1="20" y1="175" x2="500" y2="175" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 4"/>
+                            <!-- Thân xe Cruze -->
+                            <path d="M48 142 C45 126, 52 112, 72 106 L142 96 C175 68, 225 56, 295 57 C355 58, 398 76, 434 98 L472 105 C484 109, 488 122, 485 140 L478 150 L422 150 C422 124, 378 124, 378 150 L152 150 C152 124, 108 124, 108 150 L54 150 Z" 
+                                  fill="rgba(30, 41, 59, 0.9)" stroke="#D4AF37" stroke-width="2.2"/>
+                            <!-- Kính cửa sổ -->
+                            <path d="M156 95 C185 72, 228 64, 288 65 L288 96 L156 95 Z" fill="rgba(148, 163, 184, 0.15)" stroke="#94A3B8" stroke-width="1.2"/>
+                            <path d="M298 65 C345 66, 382 78, 412 96 L298 96 Z" fill="rgba(148, 163, 184, 0.15)" stroke="#94A3B8" stroke-width="1.2"/>
+                            <!-- Đường gân hông đặc trưng -->
+                            <path d="M88 116 L445 110" stroke="#D4AF37" stroke-width="1.2" stroke-opacity="0.7"/>
+                            <!-- Đèn pha & Đèn hậu -->
+                            <path d="M52 114 L82 108 L75 121 L50 122 Z" fill="#FDE047" fill-opacity="0.8"/>
+                            <path d="M466 105 L484 111 L480 123 L458 119 Z" fill="#EF4444" fill-opacity="0.85"/>
+                            <!-- Bánh trước -->
+                            <circle cx="130" cy="150" r="25" fill="#0F172A" stroke="#CBD5E1" stroke-width="2.5"/>
+                            <circle cx="130" cy="150" r="14" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+                            <circle cx="130" cy="150" r="4" fill="#D4AF37"/>
+                            <!-- Bánh sau -->
+                            <circle cx="400" cy="150" r="25" fill="#0F172A" stroke="#CBD5E1" stroke-width="2.5"/>
+                            <circle cx="400" cy="150" r="14" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+                            <circle cx="400" cy="150" r="4" fill="#D4AF37"/>
+                            <!-- Kích thước chiều dài cơ sở -->
+                            <line x1="130" y1="188" x2="400" y2="188" stroke="#94A3B8" stroke-width="1"/>
+                            <line x1="130" y1="182" x2="130" y2="194" stroke="#94A3B8" stroke-width="1"/>
+                            <line x1="400" y1="182" x2="400" y2="194" stroke="#94A3B8" stroke-width="1"/>
+                            <text x="265" y="202" fill="#D4AF37" font-size="11" font-family="JetBrains Mono" text-anchor="middle">Chiều dài cơ sở: 2.685 mm</text>
+                        </svg>
+                        <div class="mt-3 pt-3 border-t border-slate-800 flex justify-between text-xs text-slate-400 font-mono">
+                            <span>Lốp: 205/60R16</span>
+                            <span>Tự trọng: 1.370 kg</span>
+                            <span>Cốp: 450 Lít</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Key Metrics Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mt-10">
+                <div class="rounded-xl bg-darkCard/90 border border-slate-800 p-4 hover:border-chevyGold/50 transition">
+                    <div class="text-xs text-slate-400 font-medium">Công suất cực đại</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-white mt-1 font-mono">107 <span class="text-sm text-chevyGold font-sans">HP</span></div>
+                    <div class="text-[11px] text-slate-400 mt-1 font-mono">@ 6.000 vòng/phút (79,8 kW)</div>
+                </div>
+                <div class="rounded-xl bg-darkCard/90 border border-slate-800 p-4 hover:border-chevyGold/50 transition">
+                    <div class="text-xs text-slate-400 font-medium">Mô-men xoắn cực đại</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-white mt-1 font-mono">150 <span class="text-sm text-chevyGold font-sans">Nm</span></div>
+                    <div class="text-[11px] text-slate-400 mt-1 font-mono">@ 4.000 vòng/phút</div>
+                </div>
+                <div class="rounded-xl bg-darkCard/90 border border-slate-800 p-4 hover:border-chevyGold/50 transition">
+                    <div class="text-xs text-slate-400 font-medium">Hộp số</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-white mt-1 font-mono">5MT</div>
+                    <div class="text-[11px] text-slate-400 mt-1">Số sàn 5 cấp + 1 số lùi</div>
+                </div>
+                <div class="rounded-xl bg-darkCard/90 border border-slate-800 p-4 hover:border-chevyGold/50 transition">
+                    <div class="text-xs text-slate-400 font-medium">Hệ dẫn động</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-white mt-1 font-mono">FWD</div>
+                    <div class="text-[11px] text-slate-400 mt-1">Cầu trước chủ động (FF)</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 rounded-xl bg-darkCard/90 border border-slate-800 p-4 hover:border-chevyGold/50 transition">
+                    <div class="text-xs text-slate-400 font-medium">Tiêu chuẩn khí thải</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1 font-mono">Euro 4</div>
+                    <div class="text-[11px] text-slate-400 mt-1">Động cơ xăng 1.598 cc</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PHẦN 1: LỊCH SỬ & VỊ THẾ THỊ TRƯỜNG (CHƯƠNG 1)                        -->
+    <!-- ===================================================================== -->
+    <section id="tong-quan" class="py-16 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-chevyGold">Chương 1 • Bối cảnh & Định vị</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Lịch sử Thương hiệu & Vị thế Phân khúc C (2017)</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-3xl">
+                    Hành trình từ thương hiệu Mỹ thành lập năm 1911, chiến lược "One GM" tạo nên dòng sedan toàn cầu Cruze J300 cho đến giai đoạn lắp ráp CKD tại Việt Nam.
+                </p>
+            </div>
+
+            <!-- Timeline Tương tác -->
+            <div class="rounded-2xl bg-darkCard border border-slate-800 p-6 mb-10">
+                <h3 class="text-lg font-bold text-white mb-5 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-chevyGold"></span>
+                    Dòng thời gian Lịch sử Chevrolet & Dòng xe Cruze
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Mốc 1 -->
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-chevyGold/60 transition flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-1 rounded bg-chevyGold/15 text-chevyGold font-mono text-xs font-bold">1911 – 1918</span>
+                            <h4 class="text-base font-bold text-white mt-3">Thành lập & Gia nhập GM</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Ngày 3/11/1911, tay đua Louis Chevrolet và William C. Durant sáng lập hãng tại Detroit (Mỹ). Nhờ doanh số bùng nổ của mẫu Chevrolet 490, thương hiệu chính thức sáp nhập và trở thành trụ cột phổ thông của General Motors năm 1918 (nổi tiếng với động cơ Small-Block V8 năm 1955, Corvette, Camaro, Silverado).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mốc 2 -->
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-chevyGold/60 transition flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-1 rounded bg-chevyGold/15 text-chevyGold font-mono text-xs font-bold">2008 – 2016 (J300)</span>
+                            <h4 class="text-base font-bold text-white mt-3">Thế hệ thứ nhất "One GM"</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Ra mắt tại Hàn Quốc (Daewoo Lacetti Premiere) và toàn cầu từ 2009 trên khung gầm <strong>Delta II</strong> (do GM Daewoo kết hợp Opel Đức phát triển) nhằm thay thế Cobalt, Lacetti, Holden Viva. Đạt doanh số hơn <strong>3,5 triệu xe</strong> toàn cầu tính đến 2015.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mốc 3 -->
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-chevyGold/60 transition flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-1 rounded bg-chevyGold/15 text-chevyGold font-mono text-xs font-bold">2010 – 2018 (CKD VN)</span>
+                            <h4 class="text-base font-bold text-white mt-3">Lắp ráp tại GM Việt Nam</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Tiền thân là liên doanh VIDAMCO (1993), đổi tên thành GM Việt Nam năm 2011. Cruze thế hệ J300 được lắp ráp trong nước (CKD) tại Thanh Trì (Hà Nội) từ 4/2010, trải qua 2 đợt nâng cấp facelift (2013 & 2015) với bản chủ lực LT 1.6L (5MT) và LTZ 1.8L (6AT).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mốc 4 -->
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-chevyGold/60 transition flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-1 rounded bg-vluRed/20 text-red-400 font-mono text-xs font-bold">2016 – 2023 & VinFast</span>
+                            <h4 class="text-base font-bold text-white mt-3">Thế hệ D2LC & Chuyển giao</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Quốc tế ra mắt thế hệ 2 (D2LC, giảm ~113 kg) từ 2016 và kết thúc vòng đời cuối 2023. Tại Việt Nam, tháng 6/2018 VinFast tiếp quản nhà máy GM Hà Nội và hệ thống đại lý, tiếp tục đảm nhận bảo hành và cung ứng phụ tùng chính hãng.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- So sánh Vị thế Thị trường Sedan Hạng C 2017 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Biểu đồ so sánh giá bán niêm yết -->
+                <div class="lg:col-span-7 rounded-2xl bg-darkCard border border-slate-800 p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">So sánh Giá niêm yết Phân khúc Sedan hạng C (2017)</h3>
+                            <p class="text-xs text-slate-400">Đơn vị: Triệu đồng (Giá bán là lợi thế cạnh tranh lớn nhất của Cruze 2017)</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-chevyGold/10 text-chevyGold font-mono text-xs self-start">Thị trường VN</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Cruze LT 1.6L -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="font-bold text-chevyGold">Chevrolet Cruze LT (1.6L MT) ★</span>
+                                <span class="font-mono font-bold text-chevyGold">589 triệu</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-chevyGold to-amber-400 rounded-full" style="width: 69%"></div>
+                            </div>
+                        </div>
+                        <!-- Kia Cerato -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="text-slate-300">Kia Cerato (1.6 MT – 2.0 AT)</span>
+                                <span class="font-mono text-slate-300">539 – 679 triệu</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-500 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <!-- Hyundai Elantra -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="text-slate-300">Hyundai Elantra (1.6 MT – 2.0 AT)</span>
+                                <span class="font-mono text-slate-300">549 – 659 triệu</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-500 rounded-full" style="width: 77%"></div>
+                            </div>
+                        </div>
+                        <!-- Cruze LTZ -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="font-semibold text-amber-200">Chevrolet Cruze LTZ (1.8L AT)</span>
+                                <span class="font-mono text-amber-200">699 triệu</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-amber-500/70 rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+                        <!-- Mazda3 -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="text-slate-300">Mazda3 (1.5L – 2.0L)</span>
+                                <span class="font-mono text-slate-300">690 – 805 triệu</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-500 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <!-- Honda Civic -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="text-slate-300">Honda Civic (1.8L AT / 1.5 Turbo)</span>
+                                <span class="font-mono text-slate-300">~780 – 898 triệu</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-500 rounded-full" style="width: 96%"></div>
+                            </div>
+                        </div>
+                        <!-- Toyota Corolla Altis -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="text-slate-300">Toyota Corolla Altis (1.8G MT – 2.0V)</span>
+                                <span class="font-mono text-slate-300">747 – 933 triệu</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-500 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Đối tượng khách hàng & Lợi thế cạnh tranh -->
+                <div class="lg:col-span-5 rounded-2xl bg-darkCard border border-slate-800 p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-3">Định vị Khách hàng & Ưu thế Sản phẩm</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Với mức giá <strong>589 triệu đồng</strong> (ngang xe hạng B như Vios, City) nhưng sở hữu thân hình lớn nhất phân khúc (dài 4.640 mm, rộng 1.797 mm), Cruze LT 1.6L tập trung vào 3 nhóm khách hàng:
+                        </p>
+                        <div class="space-y-3">
+                            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                <div class="text-xs font-bold text-chevyGold">1. Gia đình trẻ mua xe lần đầu</div>
+                                <p class="text-xs text-slate-400 mt-1">Cần không gian cabin rộng rãi tiệm cận hạng D, cách âm tốt, cốp 450L với ngân sách hợp lý.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                <div class="text-xs font-bold text-chevyGold">2. Kinh doanh dịch vụ / Xe hợp đồng</div>
+                                <p class="text-xs text-slate-400 mt-1">Vốn đầu tư ban đầu thấp, nhanh thu hồi vốn, động cơ 1.6L số sàn lành tính, dễ bảo dưỡng.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+                                <div class="text-xs font-bold text-chevyGold">3. Người chuộng chất xe Mỹ đầm chắc</div>
+                                <p class="text-xs text-slate-400 mt-1">Khung thép cường lực dày dặn (tự trọng 1.370 kg, nặng hơn đối thủ 100–150 kg), chạy đường trường cực kỳ ổn định.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PHẦN 2: THÔNG SỐ KỸ THUẬT & KÍCH THƯỚC (CHƯƠNG 2)                     -->
+    <!-- ===================================================================== -->
+    <section id="thong-so" class="py-16 border-b border-slate-800/80 bg-slate-950/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-chevyGold">Chương 2 • Dữ liệu Cơ bản</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Thông số Kỹ thuật Tổng quát & Sơ đồ Kích thước</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">
+                    Kích thước hình học, phân bố trọng lượng, dung tích chứa và mức tiêu thụ nhiên liệu tiêu chuẩn của phiên bản Cruze LT 1.6L.
+                </p>
+            </div>
+
+            <!-- Sơ đồ Kích thước Kỹ thuật SVG -->
+            <div class="rounded-2xl bg-darkCard border border-slate-800 p-6 mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-base sm:text-lg font-bold text-white">Bản vẽ Hình học Tổng thể (Đơn vị: mm)</h3>
+                    <span class="font-mono text-xs text-chevyGold bg-chevyGold/10 px-3 py-1 rounded-md">Dài × Rộng × Cao: 4.640 × 1.797 × 1.478 mm</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                    <!-- Hình chiếu cạnh + Chính diện SVG -->
+                    <div class="lg:col-span-2 bg-slate-950 rounded-xl border border-slate-800 p-4">
+                        <svg viewBox="0 0 680 260" class="w-full h-auto">
+                            <!-- Lưới tọa độ -->
+                            <defs>
+                                <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1E293B" stroke-width="0.6"/>
+                                </pattern>
+                            </defs>
+                            <rect width="680" height="260" fill="url(#smallGrid)" />
+
+                            <!-- HÌNH CHIẾU CẠNH (TRÁI) -->
+                            <!-- Thân xe -->
+                            <path d="M40 165 C38 148, 46 132, 65 126 L130 116 C160 88, 205 76, 270 77 C325 78, 365 95, 398 116 L432 123 C442 127, 446 140, 443 158 L436 168 L385 168 C385 144, 345 144, 345 168 L138 168 C138 144, 98 144, 98 168 L45 168 Z" 
+                                  fill="#1E293B" stroke="#60A5FA" stroke-width="1.8"/>
+                            <circle cx="118" cy="168" r="22" fill="#0F172A" stroke="#E2E8F0" stroke-width="2"/>
+                            <circle cx="365" cy="168" r="22" fill="#0F172A" stroke="#E2E8F0" stroke-width="2"/>
+                            
+                            <!-- Đường gióng Chiều dài tổng thể: 4.640 mm -->
+                            <line x1="40" y1="175" x2="40" y2="230" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+                            <line x1="445" y1="175" x2="445" y2="230" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+                            <line x1="40" y1="224" x2="445" y2="224" stroke="#D4AF37" stroke-width="1.5"/>
+                            <text x="242" y="240" fill="#D4AF37" font-size="11" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">Chiều dài tổng thể: 4.640 mm</text>
+
+                            <!-- Đường gióng Chiều dài cơ sở: 2.685 mm -->
+                            <line x1="118" y1="192" x2="118" y2="208" stroke="#60A5FA" stroke-width="1.2"/>
+                            <line x1="365" y1="192" x2="365" y2="208" stroke="#60A5FA" stroke-width="1.2"/>
+                            <line x1="118" y1="202" x2="365" y2="202" stroke="#60A5FA" stroke-width="1.2"/>
+                            <text x="242" y="198" fill="#93C5FD" font-size="10" font-family="JetBrains Mono" text-anchor="middle">Trục cơ sở: 2.685 mm</text>
+
+                            <!-- Khoảng sáng gầm: 160 mm -->
+                            <line x1="210" y1="168" x2="270" y2="168" stroke="#34D399" stroke-width="1.5"/>
+                            <line x1="210" y1="190" x2="270" y2="190" stroke="#34D399" stroke-width="1"/>
+                            <text x="240" y="183" fill="#34D399" font-size="9.5" font-family="JetBrains Mono" text-anchor="middle">Gầm: 160 mm</text>
+
+                            <!-- HÌNH CHIẾU CHÍNH DIỆN (PHẢI) -->
+                            <path d="M510 165 L510 132 C510 120, 520 112, 532 108 L546 80 C552 74, 608 74, 614 80 L628 108 C640 112, 650 120, 650 132 L650 165 Z" 
+                                  fill="#1E293B" stroke="#60A5FA" stroke-width="1.8"/>
+                            <!-- Lưới tản nhiệt kép Chevrolet -->
+                            <rect x="556" y="122" width="48" height="10" rx="2" fill="#0F172A" stroke="#D4AF37" stroke-width="1.2"/>
+                            <rect x="552" y="136" width="56" height="14" rx="3" fill="#0F172A" stroke="#D4AF37" stroke-width="1.2"/>
+                            <!-- Bánh xe trước -->
+                            <rect x="515" y="165" width="22" height="24" rx="3" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.5"/>
+                            <rect x="623" y="165" width="22" height="24" rx="3" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.5"/>
+
+                            <!-- Chiều cao: 1.478 mm -->
+                            <line x1="655" y1="76" x2="670" y2="76" stroke="#94A3B8" stroke-width="1"/>
+                            <line x1="655" y1="189" x2="670" y2="189" stroke="#94A3B8" stroke-width="1"/>
+                            <line x1="664" y1="76" x2="664" y2="189" stroke="#D4AF37" stroke-width="1.5"/>
+                            <text x="658" y="65" fill="#D4AF37" font-size="10" font-family="JetBrains Mono" text-anchor="end">Cao: 1.478 mm</text>
+
+                            <!-- Chiều rộng: 1.797 mm & Vệt bánh trước 1.544 mm -->
+                            <line x1="510" y1="224" x2="650" y2="224" stroke="#D4AF37" stroke-width="1.5"/>
+                            <text x="580" y="240" fill="#D4AF37" font-size="10.5" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">Rộng: 1.797 mm</text>
+                            <text x="580" y="206" fill="#93C5FD" font-size="9.5" font-family="JetBrains Mono" text-anchor="middle">Vệt bánh: 1.544 / 1.558</text>
+                        </svg>
+                    </div>
+
+                    <!-- Các thẻ thông số Dung tích & Trọng lượng -->
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-slate-400">Trọng lượng không tải (LT 1.6L)</span>
+                                <span class="font-mono font-bold text-white text-base">1.370 kg</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Bản LTZ 1.8L nặng 1.420 kg. Thép cường lực dày giúp đầm chắc.</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-slate-400">Trọng lượng toàn tải tối đa</span>
+                                <span class="font-mono font-bold text-white text-base">1.788 kg</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Tải trọng cho phép chuyên chở khoảng 418 kg.</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-slate-400">Dung tích khoang hành lý</span>
+                                <span class="font-mono font-bold text-chevyGold text-base">450 Lít</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Sâu ~980 mm, rộng ~1.000 mm, cao ~480 mm; hàng ghế sau gập 60:40.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                                <div class="text-[11px] text-slate-400">Bình nhiên liệu</div>
+                                <div class="font-mono font-bold text-white text-base mt-0.5">60 Lít</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                                <div class="text-[11px] text-slate-400">Bán kính quay vòng</div>
+                                <div class="font-mono font-bold text-white text-base mt-0.5">5,45 m</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Tra cứu Bảng Thông số & Tiêu hao Nhiên liệu -->
+            <div class="rounded-2xl bg-darkCard border border-slate-800 overflow-hidden">
+                <div class="flex flex-wrap border-b border-slate-800 bg-slate-900/60 p-2 gap-2">
+                    <button onclick="switchSpecTab('all')" id="tab-spec-all" class="spec-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-chevyGold text-darkBg transition">
+                        Tất cả thông số chính
+                    </button>
+                    <button onclick="switchSpecTab('power')" id="tab-spec-power" class="spec-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">
+                        Động cơ & Truyền động
+                    </button>
+                    <button onclick="switchSpecTab('fuel')" id="tab-spec-fuel" class="spec-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">
+                        Tiêu hao nhiên liệu & Khí thải
+                    </button>
+                </div>
+
+                <!-- Nội dung Tab 1 & 2: Bảng thông số -->
+                <div id="panel-spec-table" class="p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-700 text-xs font-mono uppercase text-slate-400">
+                                    <th class="py-3 px-4">Hạng mục thông số</th>
+                                    <th class="py-3 px-4">Thông số kỹ thuật Chevrolet Cruze LT (1.6L 2017)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-sm">
+                                <tr class="spec-row power-row hover:bg-slate-800/40">
+                                    <td class="py-3.5 px-4 font-medium text-slate-300">Loại động cơ</td>
+                                    <td class="py-3.5 px-4 text-white font-semibold">Xăng, 1.6L, DOHC, 16 xupap, phun xăng đa điểm (MPI/MFI), 4 xi-lanh thẳng hàng (mã F16D3 / Ecotec)</td>
+                                </tr>
+                                <tr class="spec-row power-row hover:bg-slate-800/40">
+                                    <td class="py-3.5 px-4 font-medium text-slate-300">Dung tích xi-lanh</td>
+                                    <td class="py-3.5 px-4 font-mono text-chevyGold font-bold">1.598 cc</td>
+                                </tr>
+                                <tr class="spec-row power-row hover:bg-slate-800/40">
+                                    <td class="py-3.5 px-4 font-medium text-slate-300">Công suất cực đại</td>
+                                    <td class="py-3.5 px-4 font-mono text-white">107 mã lực (79,8 kW) tại 6.000 vòng/phút</td>
+                                </tr>
+                                <tr class="spec-row power-row hover:bg-slate-800/40">
+                                    <td class="py-3.5 px-4 font-medium text-slate-300">Mô-men xoắn cực đại</td>
+                                    <td class="py-3.5 px-4 font-mono text-white">150 Nm tại 4.000 vòng/phút</td>
+                                </tr>
+                                <tr class="spec-row power-row hover:bg-slate-800/40">
+                                    <td class="py-3.5 px-4 font-medium text-slate-300">Hộp số & Hệ dẫn động</td>
+                                    <td class="py-3.5 px-4 text-white">Số sàn 5 cấp (5MT) • Dẫn động cầu trước (FWD / bố trí FF)</td>
+                                </tr>
+                                <tr class="spec-row chassis-row hover:bg-slate-800/40">
+                                    <td class="py-3.5 px-4 font-medium text-slate-300">Hệ thống treo (Trước / Sau)</td>
+                                    <td class="py-3.5 px-4 text-white">Độc lập kiểu MacPherson / Bán độc lập dạng thanh xoắn</td>
+                                </tr>
+                                <tr class="spec-row chassis-row hover:bg-slate-800/40">
+                                    <td class="py-3.5 px-4 font-medium text-slate-300">Hệ thống phanh (Trước / Sau)</td>
+                                    <td class="py-3.5 px-4 text-white">Phanh đĩa thông gió phía trước / Phanh đĩa phía sau (tích hợp ABS, EBD)</td>
+                                </tr>
+                                <tr class="spec-row chassis-row hover:bg-slate-800/40">
+                                    <td class="py-3.5 px-4 font-medium text-slate-300">Lốp & Mâm (La-zăng)</td>
+                                    <td class="py-3.5 px-4 font-mono text-white">205/60R16 • Hợp kim nhôm đúc 16 inch (Lốp dự phòng 205/60R16 cỡ tiêu chuẩn)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Nội dung Tab 3: Mức tiêu hao nhiên liệu & Khí thải -->
+                <div id="panel-spec-fuel" class="hidden p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="text-xs font-mono text-slate-400 uppercase">Chu trình hỗn hợp</div>
+                            <div class="text-3xl font-extrabold text-chevyGold font-mono mt-2">8,1 <span class="text-sm font-sans text-slate-300">L/100 km</span></div>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                                Mức tiêu thụ tham khảo công bố tại Việt Nam cho phiên bản số sàn 5 cấp (5MT).
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="text-xs font-mono text-slate-400 uppercase">Chu trình trong đô thị</div>
+                            <div class="text-3xl font-extrabold text-amber-400 font-mono mt-2">11,05 <span class="text-sm font-sans text-slate-300">L/100 km</span></div>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                                Chịu ảnh hưởng bởi tự trọng lớn 1.370 kg, điều kiện ùn tắc, điều hòa, áp suất lốp 205/60R16 và kỹ năng sang số của người lái.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-900 border border-emerald-500/30">
+                            <div class="text-xs font-mono text-emerald-400 uppercase">Tiêu chuẩn khí thải</div>
+                            <div class="text-3xl font-extrabold text-emerald-400 font-mono mt-2">EURO 4</div>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                                Đạt chuẩn Euro 4 tại Việt Nam nhờ điều khiển phun xăng đa điểm vòng kín với cảm biến Oxy và bộ xúc tác khí xả 3 thành phần.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PHẦN 3: ĐỘNG CƠ & HỆ THỐNG TRUYỀN LỰC (CHƯƠNG 3 & 4)                  -->
+    <!-- ===================================================================== -->
+    <section id="dong-co" class="py-16 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-chevyGold">Chương 3 & 4 • Hệ thống Động lực</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Động cơ Xăng 1.6L DOHC & Hệ thống Truyền lực</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-3xl">
+                    Phân tích kết cấu cơ khí động cơ F16D3 / Ecotec, hệ thống điều khiển điện tử ECU và mô phỏng tương tác luồng công suất từ trục khuỷu tới hai bánh trước.
+                </p>
+            </div>
+
+            <!-- 3.1 Cấu tạo Động cơ 1.6L DOHC -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Khối 1: Cơ cấu trục khuỷu thanh truyền & Phối khí -->
+                <div class="rounded-2xl bg-darkCard border border-slate-800 p-6 hover:border-slate-700 transition">
+                    <div class="w-10 h-10 rounded-xl bg-chevyGold/15 text-chevyGold flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Cơ cấu Cơ khí & Phân phối khí DOHC</h3>
+                    <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                        <li><strong class="text-white">Thân máy & Nắp máy:</strong> Thân máy 4 xi-lanh thẳng hàng bằng <strong>gang đúc</strong> chịu lực nổ, giảm rung ồn; nắp máy đậy kín tạo buồng đốt, tích hợp áo nước làm mát.</li>
+                        <li><strong class="text-white">Piston – Thanh truyền – Trục khuỷu:</strong> Piston kèm xéc-măng khí/dầu làm kín buồng đốt; thanh truyền biến chuyển động tịnh tiến thành quay cho trục khuỷu có đối trọng cân bằng.</li>
+                        <li><strong class="text-white">Cơ cấu DOHC 16 xupap:</strong> Hai trục cam trên nắp máy điều khiển 16 xupap (2 nạp, 2 xả/xi-lanh) tăng hệ số nạp ở vòng tua cao.</li>
+                        <li><strong class="text-chevyGold">Dẫn động dây đai cam:</strong> Trục cam dẫn động qua <strong>dây đai cam (timing belt)</strong> vận hành êm, yêu cầu thay thế định kỳ cùng puly tăng đai.</li>
+                    </ul>
+                </div>
+
+                <!-- Khối 2: Hệ thống Nhiên liệu, Cảm biến & Đánh lửa -->
+                <div class="rounded-2xl bg-darkCard border border-slate-800 p-6 hover:border-slate-700 transition">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Phun xăng Đa điểm, Cảm biến & Đánh lửa</h3>
+                    <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                        <li><strong class="text-white">Phun xăng đa điểm (MPI/MFI):</strong> Bơm hút xăng từ bình 60L lên dàn phun (fuel rail), phun tơi ngay trước xupap nạp từng xi-lanh.</li>
+                        <li><strong class="text-white">Hệ thống cảm biến & ECU:</strong> Bộ điều khiển trung tâm <strong>ECU (ECM)</strong> nhận tín hiệu thời gian thực từ <span class="font-mono text-xs text-blue-300">TPS</span> (bướm ga), <span class="font-mono text-xs text-blue-300">MAF/MAP</span> (khí nạp), <span class="font-mono text-xs text-blue-300">CKP/CMP</span> (trục khuỷu/cam), <span class="font-mono text-xs text-blue-300">ECT</span> (nhiệt độ nước) và <span class="font-mono text-xs text-blue-300">O2 Sensor</span> để tính độ rộng xung phun.</li>
+                        <li><strong class="text-white">Bobin & Bugi đánh lửa:</strong> Bobin biến đổi điện 12V thành xung cao áp hàng chục nghìn vôn truyền tới bugi tạo tia lửa đốt cháy hòa khí.</li>
+                    </ul>
+                </div>
+
+                <!-- Khối 3: Hệ thống Bôi trơn, Làm mát & Nạp – Xả -->
+                <div class="rounded-2xl bg-darkCard border border-slate-800 p-6 hover:border-slate-700 transition">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Nạp – Xả, Bôi trơn & Làm mát</h3>
+                    <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                        <li><strong class="text-white">Cổ hút & Lọc gió:</strong> Lọc gió giữ bụi mịn bảo vệ thành xi-lanh; cổ hút phân chia đều luồng khí sạch qua bướm ga tới 4 xi-lanh.</li>
+                        <li><strong class="text-white">Ống xả & Bộ xúc tác:</strong> Cổ góp gom khí cháy đưa qua <strong>bộ xúc tác (Catalytic Converter)</strong> khử khí độc hại đạt chuẩn <strong>Euro 4</strong>.</li>
+                        <li><strong class="text-white">Bôi trơn & Làm mát tuần hoàn:</strong> Bơm dầu từ cacte qua lọc dầu bôi trơn ổ trục và thông hơi cacte (PCV); bơm nước, két nước và van hằng nhiệt duy trì nhiệt độ động cơ ổn định.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3.2 SƠ ĐỒ LUỒNG CÔNG SUẤT TƯƠNG TÁC (INTERACTIVE POWERTRAIN FLOW) -->
+            <div class="rounded-2xl bg-gradient-to-b from-slate-900 to-darkCard border border-chevyGold/40 p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="px-2.5 py-1 rounded bg-chevyGold/15 text-chevyGold font-mono text-xs font-bold">MÔ PHỎNG TƯƠNG TÁC</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-2">Sơ đồ Luồng Công suất Truyền lực Cầu trước (FF)</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Chọn từng cụm chi tiết bên dưới hoặc chuyển đổi trạng thái làm việc của <strong>Ly hợp ma sát khô dẫn động thủy lực</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Chuỗi 6 Bước Truyền Lực -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
+                    <button onclick="selectPowerNode(0)" id="pnode-0" class="power-node-btn p-3 rounded-xl border border-chevyGold bg-chevyGold/15 text-left transition">
+                        <div class="text-[10px] font-mono text-chevyGold">01 • NGUỒN ĐỘNG LỰC</div>
+                        <div class="text-xs sm:text-sm font-bold text-white mt-1">Động cơ 1.6L DOHC</div>
+                        <div class="text-[11px] text-slate-300 font-mono mt-0.5">107 HP / 150 Nm</div>
+                    </button>
+                    <button onclick="selectPowerNode(1)" id="pnode-1" class="power-node-btn p-3 rounded-xl border border-slate-700 bg-slate-900/90 hover:border-slate-500 text-left transition">
+                        <div class="text-[10px] font-mono text-slate-400">02 • CẦU NỐI CƠ KHÍ</div>
+                        <div class="text-xs sm:text-sm font-bold text-white mt-1">Ly hợp Ma sát khô</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Dẫn động thủy lực</div>
+                    </button>
+                    <button onclick="selectPowerNode(2)" id="pnode-2" class="power-node-btn p-3 rounded-xl border border-slate-700 bg-slate-900/90 hover:border-slate-500 text-left transition">
+                        <div class="text-[10px] font-mono text-slate-400">03 • BIẾN ĐỔI TỶ SỐ</div>
+                        <div class="text-xs sm:text-sm font-bold text-white mt-1">Hộp số sàn 5MT</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">5 tiến + 1 lùi + Đồng tốc</div>
+                    </button>
+                    <button onclick="selectPowerNode(3)" id="pnode-3" class="power-node-btn p-3 rounded-xl border border-slate-700 bg-slate-900/90 hover:border-slate-500 text-left transition">
+                        <div class="text-[10px] font-mono text-slate-400">04 • PHÂN CHIA MÔ-MEN</div>
+                        <div class="text-xs sm:text-sm font-bold text-white mt-1">Bộ Vi sai Cầu trước</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Tích hợp vỏ hộp số</div>
+                    </button>
+                    <button onclick="selectPowerNode(4)" id="pnode-4" class="power-node-btn p-3 rounded-xl border border-slate-700 bg-slate-900/90 hover:border-slate-500 text-left transition">
+                        <div class="text-[10px] font-mono text-slate-400">05 • TRUYỀN GÓC LỆCH</div>
+                        <div class="text-xs sm:text-sm font-bold text-white mt-1">Bán trục & Khớp CV</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Khớp đồng tốc trong/ngoài</div>
+                    </button>
+                    <button onclick="selectPowerNode(5)" id="pnode-5" class="power-node-btn p-3 rounded-xl border border-slate-700 bg-slate-900/90 hover:border-slate-500 text-left transition">
+                        <div class="text-[10px] font-mono text-slate-400">06 • TẠO LỰC KÉO</div>
+                        <div class="text-xs sm:text-sm font-bold text-white mt-1">2 Bánh trước chủ động</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Lốp 205/60R16</div>
+                    </button>
+                </div>
+
+                <!-- Bảng chi tiết cụm đang chọn -->
+                <div id="powertrain-detail-box" class="p-5 rounded-xl bg-slate-950 border border-slate-800 mb-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 id="pdetail-title" class="text-base sm:text-lg font-bold text-chevyGold">01. Động cơ xăng 1.6L DOHC (1.598 cc)</h4>
+                        <span id="pdetail-tag" class="text-xs font-mono px-2.5 py-0.5 rounded bg-slate-800 text-slate-300">Đặt ngang phía trước</span>
+                    </div>
+                    <p id="pdetail-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Trên khung gầm Delta II của thế hệ J300, cụm động cơ 1.6L 4 xi-lanh thẳng hàng bố trí nằm ngang phía trước giúp rút ngắn đường truyền công suất, tối ưu không gian cabin. Tạo ra công suất 107 HP @ 6.000 rpm và mô-men xoắn 150 Nm @ 4.000 rpm truyền qua trục khuỷu và bánh đà tới bộ ly hợp.
+                    </p>
+                </div>
+
+                <!-- Bộ mô phỏng 3 trạng thái Ly hợp -->
+                <div class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <div class="text-xs font-mono text-chevyGold uppercase">Chuyên sâu Mục 4.2 • Nguyên lý Ly hợp Ma sát khô</div>
+                            <h4 class="text-base font-bold text-white">Chuyển đổi 3 Trạng thái Làm việc của Ly hợp (Đĩa ma sát – Bàn ép – Bi T)</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setClutchState('engaged')" id="clutch-btn-engaged" class="clutch-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">
+                                1. Đóng ly hợp (Nhả côn)
+                            </button>
+                            <button onclick="setClutchState('disengaged')" id="clutch-btn-disengaged" class="clutch-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                                2. Ngắt ly hợp (Đạp hết côn)
+                            </button>
+                            <button onclick="setClutchState('slipping')" id="clutch-btn-slipping" class="clutch-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                                3. Trượt kiểm soát (Rà côn)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <!-- Sơ đồ trực quan trạng thái ly hợp SVG -->
+                        <div class="md:col-span-5 bg-slate-950 rounded-lg border border-slate-800 p-3 flex items-center justify-center">
+                            <svg id="clutch-svg" viewBox="0 0 320 130" class="w-full h-auto">
+                                <!-- Bánh đà (Flywheel) -->
+                                <rect x="40" y="20" width="18" height="90" rx="3" fill="#475569" stroke="#94A3B8" stroke-width="1.5"/>
+                                <text x="49" y="13" fill="#94A3B8" font-size="9" font-family="JetBrains Mono" text-anchor="middle">Bánh đà</text>
+                                
+                                <!-- Đĩa ma sát (Clutch Disc) - sẽ dịch chuyển theo JS -->
+                                <g id="svg-clutch-disc" style="transition: transform 0.4s ease;">
+                                    <rect x="60" y="26" width="12" height="78" rx="2" fill="#D4AF37"/>
+                                    <!-- Trục sơ cấp hộp số -->
+                                    <rect x="72" y="58" width="160" height="14" fill="#60A5FA"/>
+                                </g>
+                                <text x="195" y="50" fill="#60A5FA" font-size="9" font-family="JetBrains Mono" text-anchor="middle">Trục sơ cấp 5MT</text>
+
+                                <!-- Bàn ép (Pressure Plate) - sẽ dịch chuyển theo JS -->
+                                <g id="svg-pressure-plate" style="transition: transform 0.4s ease;">
+                                    <rect x="74" y="24" width="16" height="82" rx="2" fill="#CBD5E1"/>
+                                    <!-- Lò xo màng -->
+                                    <line x1="90" y1="32" x2="120" y2="52" stroke="#F87171" stroke-width="3"/>
+                                    <line x1="90" y1="98" x2="120" y2="78" stroke="#F87171" stroke-width="3"/>
+                                </g>
+
+                                <!-- Bi T (Release Bearing) - sẽ dịch chuyển theo JS -->
+                                <g id="svg-release-bearing" style="transition: transform 0.4s ease;">
+                                    <rect x="124" y="48" width="22" height="34" rx="4" fill="#34D399"/>
+                                    <text x="135" y="102" fill="#34D399" font-size="9" font-family="JetBrains Mono" text-anchor="middle">Bi T (Thủy lực)</text>
+                                </g>
+
+                                <!-- Mũi tên dòng công suất -->
+                                <path id="svg-power-arrow" d="M15 65 L35 65 M240 65 L295 65 L287 58 M295 65 L287 72" stroke="#10B981" stroke-width="3" fill="none"/>
+                            </svg>
+                        </div>
+
+                        <!-- Giải thích nguyên lý trạng thái -->
+                        <div class="md:col-span-7 space-y-2">
+                            <div class="flex items-center gap-2">
+                                <span id="clutch-status-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400">TRUYỀN 100% MÔ-MEN XOẮN</span>
+                            </div>
+                            <h5 id="clutch-state-title" class="text-base font-bold text-white">Trạng thái đóng ly hợp (Nhả hoàn toàn bàn đạp ly hợp)</h5>
+                            <p id="clutch-state-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Lò xo màng của bàn ép đẩy mâm ép kẹp chặt đĩa ma sát vào bánh đà. Toàn bộ mô-men xoắn từ trục khuỷu 1.6L (150 Nm tại 4.000 vòng/phút) được truyền qua lực ma sát tới đĩa ma sát (có lò xo giảm chấn ở moay-ơ), đi vào trục sơ cấp hộp số sàn 5 cấp 5MT và dẫn động ra hai bánh trước.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PHẦN 4: KHUNG GẦM, ĐIỆN & AN TOÀN (CHƯƠNG 5 & 7)                     -->
+    <!-- ===================================================================== -->
+    <section id="khung-gam" class="py-16 border-b border-slate-800/80 bg-slate-950/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-chevyGold">Chương 5 & 7 • Vận hành & Bảo vệ</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Hệ thống Khung gầm, Điện – Điện tử & An toàn</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-3xl">
+                    Cấu hình hệ thống treo, lái, phanh, thông số lốp 205/60R16 cùng mạng điện 12V và các công nghệ an toàn chủ động/bị động.
+                </p>
+            </div>
+
+            <!-- 4 Thẻ Hệ thống Khung gầm -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <!-- Card 1: Hệ thống treo -->
+                <div class="rounded-2xl bg-darkCard border border-slate-800 p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-mono text-chevyGold font-bold">5.1 • HỆ THỐNG TREO</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded bg-slate-800 text-slate-300">Gầm cao 160 mm</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Treo trước MacPherson & Treo sau Thanh xoắn</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                        <strong class="text-white">Treo trước độc lập MacPherson:</strong> Cụm trụ giảm chấn thủy lực – lò xo trụ đồng trục đóng vai trò trục xoay chuyển hướng, liên kết đòn chữ A dưới, rô-tuyn và thanh cân bằng ngang, chừa không gian cho cụm động cơ – hộp số đặt ngang.
+                    </p>
+                    <!-- Bảng đối chiếu nhanh Thanh xoắn vs Đa điểm -->
+                    <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 text-xs">
+                        <div class="font-bold text-slate-200 mb-2">Đối chiếu Hệ thống treo sau:</div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-2.5 rounded-lg bg-chevyGold/10 border border-chevyGold/30">
+                                <div class="font-bold text-chevyGold">Thanh xoắn (Cruze LT 1.6L)</div>
+                                <p class="text-slate-300 mt-1">Bán độc lập, kết cấu gọn nhẹ, ít khớp nối, dễ bảo dưỡng và tối ưu thể tích cốp 450L.</p>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700">
+                                <div class="font-bold text-slate-300">Liên kết đa điểm (Multi-link)</div>
+                                <p class="text-slate-400 mt-1">Cách ly dao động tốt hơn trên đường gồ ghề lệch bên nhưng phức tạp, nặng và chi phí sửa cao.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Hệ thống lái -->
+                <div class="rounded-2xl bg-darkCard border border-slate-800 p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-mono text-chevyGold font-bold">5.2 • HỆ THỐNG LÁI</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded bg-slate-800 text-slate-300">Quay vòng 5,45 m</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Cơ cấu Thanh răng – Bánh răng (Rack & Pinion)</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                        Gồm vô-lăng, trục lái (có khớp các-đăng và cơ cấu hấp thụ va chạm), cụm bánh răng – thanh răng đặt ngang phía trước đẩy các rô-tuyn lái điều khiển góc quay hai bánh trước. Tỷ số truyền lái cân bằng giữa sự linh hoạt quay đầu trong phố (bán kính 5,45 m) và độ đầm ổn định ở tốc độ cao.
+                    </p>
+                    <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5 text-xs space-y-2">
+                        <div class="font-bold text-slate-200">Đối chiếu cấu hình trợ lực trên nền tảng Cruze J300:</div>
+                        <p class="text-slate-300"><strong class="text-blue-400">Trợ lực thủy lực (HPS):</strong> Bơm dầu dẫn động từ động cơ tạo áp suất xi-lanh trợ lực, cho phản hồi mặt đường chân thực, đầm chắc.</p>
+                        <p class="text-slate-300"><strong class="text-emerald-400">Trợ lực điện (EPS):</strong> Mô-tơ điện điều khiển điện tử theo tốc độ xe, tiết kiệm nhiên liệu và nhẹ nhàng khi đỗ xe.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Hệ thống phanh -->
+                <div class="rounded-2xl bg-darkCard border border-slate-800 p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-mono text-chevyGold font-bold">5.3 • HỆ THỐNG PHANH</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">4 Phanh Đĩa</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Phanh đĩa Trước/Sau, ABS, EBD & Phanh tay cơ khí</h3>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                        <li><strong class="text-white">Phanh đĩa 4 bánh:</strong> Đĩa thông gió phía trước chịu tải trọng dồn khi phanh và giải nhiệt nhanh; phanh đĩa phía sau giúp lực hãm cân bằng và tản nhiệt tốt hơn phanh tang trống.</li>
+                        <li><strong class="text-white">Chống bó cứng phanh (ABS):</strong> Cảm biến tốc độ bánh xe giám sát độ trượt; bộ điều khiển thủy lực nhấp/nhả áp suất dầu chu kỳ nhanh giúp bánh xe không khóa cứng, duy trì khả năng đánh lái tránh chướng ngại vật.</li>
+                        <li><strong class="text-white">Phân phối lực phanh điện tử (EBD) & Phanh tay:</strong> EBD điều tiết tỷ lệ lực phanh trước/sau theo tải trọng; phanh tay cơ khí dạng đòn kéo đặt ở bệ trung tâm hỗ trợ đỗ xe và khởi hành ngang dốc trên bản số sàn 5MT.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Lốp, Mâm & Áp suất tiêu chuẩn -->
+                <div class="rounded-2xl bg-darkCard border border-slate-800 p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-mono text-chevyGold font-bold">5.4 • LỐP & MÂM XE</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded bg-chevyGold/15 text-chevyGold font-mono">32 PSI (~2,2 bar)</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Giải mã Thông số Lốp 205/60R16 & Mâm 16 inch</h3>
+                    <div class="grid grid-cols-4 gap-2 text-center mb-4">
+                        <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="text-lg font-extrabold font-mono text-chevyGold">205</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Bề rộng mặt lốp (205 mm)</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="text-lg font-extrabold font-mono text-chevyGold">60</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Tỷ lệ cao/rộng 60% (~123 mm)</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="text-lg font-extrabold font-mono text-chevyGold">R</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Cấu trúc bố tỏa tròn (Radial)</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="text-lg font-extrabold font-mono text-chevyGold">16</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Đường kính mâm hợp kim 16"</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Thành lốp cao ~123 mm hấp thụ dao động mặt đường xấu êm ái. Áp suất lốp nguội tiêu chuẩn khuyến nghị là <strong class="text-white">32 PSI (2,2 bar / 220–221 kPa)</strong> cho cả bánh trước và sau (tăng thêm 3–4 PSI khi chạy nóng là bình thường). Lốp dự phòng cỡ tiêu chuẩn 205/60R16.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chương 7: Hệ thống Điện thân xe 12V & An toàn Chủ động/Bị động -->
+            <div class="rounded-2xl bg-darkCard border border-slate-800 p-6">
+                <h3 class="text-lg sm:text-xl font-bold text-white mb-5 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-vluRed"></span>
+                    Chương 7: Hệ thống Điện Thân xe 12V & Trang bị An toàn
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Điện thân xe -->
+                    <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="text-xs font-mono text-amber-400 font-bold mb-2">7.1 • ĐIỆN THÂN XE & CHIẾU SÁNG</div>
+                        <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+                            <li><strong class="text-white">Nguồn điện 12V DC:</strong> Ắc-quy 12V cấp dòng khởi động cho mô-tơ đề (Starter Motor); máy phát điện (Alternator 130A/150A) duy trì điện áp sạc ổn định ở mức <strong class="text-chevyGold">13,7V – 14,7V</strong>.</li>
+                            <li><strong class="text-white">Hệ thống chiếu sáng:</strong> Đèn pha Halogen tích hợp tính năng <strong>tự động bật/tắt</strong> theo cảm biến ánh sáng, đèn chiếu sáng ban ngày (DRL), đèn sương mù trước, xi-nhan tích hợp gương chiếu hậu chỉnh điện và đèn phanh trên cao.</li>
+                        </ul>
+                    </div>
+
+                    <!-- An toàn chủ động -->
+                    <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="text-xs font-mono text-blue-400 font-bold mb-2">7.2 • AN TOÀN CHỦ ĐỘNG</div>
+                        <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+                            <li><strong class="text-white">ABS & EBD:</strong> Chống bó cứng phanh và phân phối lực phanh điện tử tiêu chuẩn giúp kiểm soát hướng lái khi phanh gấp.</li>
+                            <li><strong class="text-white">ESC / StabiliTrak & TCS (tùy biến thể):</strong> Hệ thống cân bằng điện tử sử dụng cảm biến góc lái, gia tốc ngang để can thiệp phanh từng bánh chống văng đầu/trượt đuôi; kiểm soát lực kéo (TCS) hạn chế quay trơn bánh trước khi tăng ga trên đường trơn.</li>
+                        </ul>
+                    </div>
+
+                    <!-- An toàn bị động -->
+                    <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
+                        <div class="text-xs font-mono text-red-400 font-bold mb-2">7.3 • AN TOÀN BỊ ĐỘNG</div>
+                        <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+                            <li><strong class="text-white">Túi khí & Dây đai 3 điểm:</strong> Trang bị 2 túi khí phía trước (người lái & hành khách), dây đai an toàn 3 điểm có cơ cấu căng đai khẩn cấp/giới hạn lực phía trước và cảnh báo thắt dây an toàn.</li>
+                            <li><strong class="text-white">Khung xe Unibody hấp thụ xung lực:</strong> Thân vỏ liền khối có vùng biến dạng chủ động ở đầu/đuôi xe kết hợp khoang hành khách gia cường thép chịu lực cao bảo vệ không gian sống còn.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PHẦN 5: THÂN VỎ, NỘI THẤT & TIỆN NGHI (CHƯƠNG 6)                      -->
+    <!-- ===================================================================== -->
+    <section id="noi-that" class="py-16 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-chevyGold">Chương 6 • Thiết kế & Trải nghiệm</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Thân vỏ Ngoại thất, Khoang Nội thất & Tiện nghi</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">
+                    Phong cách thiết kế coupe-sedan cơ bắp kiểu Mỹ kết hợp khoang lái kép đối xứng (Dual-Cockpit) thực dụng.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 6.1 Ngoại thất -->
+                <div class="rounded-2xl bg-darkCard border border-slate-800 p-6">
+                    <div class="text-xs font-mono text-chevyGold font-bold mb-2">6.1 • THIẾT KẾ NGOẠI THẤT</div>
+                    <h3 class="text-lg font-bold text-white mb-3">Dáng Coupe-Sedan & Khí động học</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                        Ngoại thất mang vẻ bề thế của sedan hạng C cỡ lớn với lưới tản nhiệt kép chia đôi đặc trưng của Chevrolet, hốc đèn sương mù gọn gàng, đường gân dập nổi chạy dọc thân xe và phần mui vuốt thuôn về sau tạo tỷ lệ hài hòa.
+                    </p>
+                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Hệ số cản gió khí động học (J300)</span>
+                        <span class="font-mono font-bold text-chevyGold text-sm">C<sub>d</sub> ≈ 0,352</span>
+                    </div>
+                </div>
+
+                <!-- 6.2 Nội thất & Không gian -->
+                <div class="rounded-2xl bg-darkCard border border-slate-800 p-6">
+                    <div class="text-xs font-mono text-chevyGold font-bold mb-2">6.2 • NỘI THẤT & KHÔNG GIAN</div>
+                    <h3 class="text-lg font-bold text-white mb-3">Khoang lái Kép đối xứng & Ghế da</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        <li><strong class="text-white">Táp-lô khoang lái kép:</strong> Tông màu đen chủ đạo đối xứng hai bên, các phím bấm cơ học trực quan dễ thao tác khi đang điều khiển côn – số.</li>
+                        <li><strong class="text-white">Vô-lăng 3 chấu bọc da:</strong> Điều chỉnh 4 hướng (lên/xuống, ra/vào), tích hợp nút điều khiển âm thanh.</li>
+                        <li><strong class="text-white">Ghế ngồi bọc da:</strong> Ghế lái chỉnh tay 6 hướng, ghế phụ chỉnh tay 4 hướng; hàng ghế sau rộng khoảng để chân nhờ trục cơ sở 2.685 mm (lưu ý độ thoáng trần với người cao ~1,8 m do mui vuốt).</li>
+                    </ul>
+                </div>
+
+                <!-- 6.3 Tiện nghi & Giải trí -->
+                <div class="rounded-2xl bg-darkCard border border-slate-800 p-6">
+                    <div class="text-xs font-mono text-chevyGold font-bold mb-2">6.3 • TIỆN NGHI & GIẢI TRÍ</div>
+                    <h3 class="text-lg font-bold text-white mb-3">Điều hòa Tự động & Âm thanh 6 Loa</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        <li><strong class="text-white">Điều hòa tự động:</strong> Tự động điều chỉnh lưu lượng gió và độ lạnh theo mức nhiệt cài đặt, làm mát nhanh khoang cabin rộng dưới khí hậu nắng nóng tại Việt Nam.</li>
+                        <li><strong class="text-white">Hệ thống giải trí:</strong> Màn hình hiển thị đa thông tin trên táp-lô, hệ thống âm thanh <strong>6 loa</strong> quanh cabin, hỗ trợ Radio AM/FM, đầu đọc CD/MP3 cùng cổng kết nối vật lý USB và AUX.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PHẦN 6: TỔNG QUAN NGÀNH CÔNG NGHỆ KỸ THUẬT Ô TÔ (CHƯƠNG 9)           -->
+    <!-- ===================================================================== -->
+    <section id="nganh-o-to" class="py-16 bg-slate-950/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-vluRed">Chương 9 • Góc nhìn Chuyên ngành</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Tổng quan Ngành Công nghệ Kỹ thuật Ô tô & Vai trò Kỹ sư</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-3xl">
+                    Hệ thống hóa 5 mảng kiến thức cốt lõi, lịch sử tiến hóa ô tô du lịch và liên hệ thực tiễn 4 khâu nhiệm vụ của kỹ sư ô tô trên mẫu Chevrolet Cruze LT 1.6L 2017.
+                </p>
+            </div>
+
+            <!-- 5 Lĩnh vực cốt lõi & Lịch sử phát triển -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+                <!-- 5 Lĩnh vực cốt lõi -->
+                <div class="lg:col-span-6 rounded-2xl bg-darkCard border border-slate-800 p-6">
+                    <h3 class="text-lg font-bold text-white mb-4">5 Lĩnh vực Kỹ thuật Cốt lõi của Ngành Ô tô</h3>
+                    <div class="space-y-2.5">
+                        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex gap-3 items-start">
+                            <span class="px-2 py-0.5 rounded bg-chevyGold/15 text-chevyGold font-mono text-xs font-bold">01</span>
+                            <div class="text-xs text-slate-300"><strong class="text-white">Động cơ:</strong> Động cơ đốt trong (xăng, diesel 4 kỳ) và động lực lai/điện biến đổi năng lượng thành cơ năng quay.</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex gap-3 items-start">
+                            <span class="px-2 py-0.5 rounded bg-chevyGold/15 text-chevyGold font-mono text-xs font-bold">02</span>
+                            <div class="text-xs text-slate-300"><strong class="text-white">Khung gầm:</strong> Hệ thống truyền lực (ly hợp, hộp số, vi sai, bán trục), hệ thống treo, lái và phanh.</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex gap-3 items-start">
+                            <span class="px-2 py-0.5 rounded bg-chevyGold/15 text-chevyGold font-mono text-xs font-bold">03</span>
+                            <div class="text-xs text-slate-300"><strong class="text-white">Điện – Điện tử:</strong> Nguồn 12V (ắc-quy, máy phát, đề), mạng ECU, cảm biến – cơ cấu chấp hành, chiếu sáng và giải trí.</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex gap-3 items-start">
+                            <span class="px-2 py-0.5 rounded bg-chevyGold/15 text-chevyGold font-mono text-xs font-bold">04</span>
+                            <div class="text-xs text-slate-300"><strong class="text-white">Thân vỏ:</strong> Kết cấu khung liền khối (unibody) hoặc khung rời, khí động học và tiện nghi nội – ngoại thất.</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex gap-3 items-start">
+                            <span class="px-2 py-0.5 rounded bg-chevyGold/15 text-chevyGold font-mono text-xs font-bold">05</span>
+                            <div class="text-xs text-slate-300"><strong class="text-white">An toàn:</strong> An toàn chủ động (ABS, EBD, ESC, TCS) và an toàn bị động (khung hấp thụ xung lực, dây đai, túi khí).</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tiến hóa ô tô & Công nghiệp ô tô VN -->
+                <div class="lg:col-span-6 rounded-2xl bg-darkCard border border-slate-800 p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-4">Tiến hóa Ô tô Du lịch & Công nghiệp Ô tô Việt Nam</h3>
+                        <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+                            <div class="p-3 rounded-xl bg-slate-900 border-l-2 border-chevyGold">
+                                <strong class="text-white">Giai đoạn Sơ khai (1885 – 1913):</strong> Karl Benz chế tạo <em>Benz Patent-Motorwagen</em> (1885–1886) khởi đầu ô tô động cơ xăng; <em>Ford Model T</em> (1908, dây chuyền lắp ráp hàng loạt 1913) phổ cập ô tô toàn cầu.
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900 border-l-2 border-blue-400">
+                                <strong class="text-white">Giai đoạn Điện tử hóa:</strong> Tích hợp phun xăng điện tử (EFI), chống bó cứng phanh (ABS) và túi khí (Airbag) nâng cao hiệu suất và tiêu chuẩn an toàn.
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900 border-l-2 border-emerald-400">
+                                <strong class="text-white">Giai đoạn Hiện đại & Việt Nam:</strong> Chuyển dịch sang xe Hybrid (HEV/PHEV), xe điện thuần túy (BEV) và công nghệ hỗ trợ lái ADAS. Tại Việt Nam, ngành phát triển mạnh mẽ từ sau Đổi mới (1986) qua các liên doanh lắp ráp đến các doanh nghiệp nội địa lớn như <strong>THACO, Thành Công</strong> và dấu ấn xe thương hiệu Việt <strong>VinFast</strong>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Vai trò của Kỹ sư Ô tô liên hệ thực tiễn Cruze LT 1.6L 2017 -->
+            <div class="rounded-2xl bg-darkCard border border-slate-800 p-6">
+                <h3 class="text-lg sm:text-xl font-bold text-white mb-2">4 Nhiệm vụ của Kỹ sư Ô tô (Liên hệ thực tiễn Cruze LT 1.6L 2017)</h3>
+                <p class="text-xs text-slate-400 mb-5">Sự gắn kết giữa lý thuyết kỹ thuật và vận hành thực tế phương tiện trong chuỗi giá trị ngành ô tô:</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-chevyGold/50 transition">
+                        <span class="text-xs font-mono font-bold text-chevyGold">KHÂU 01 • THIẾT KẾ</span>
+                        <h4 class="text-base font-bold text-white mt-1 mb-2">Tính toán & Bố trí Cấu hình</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Bố trí động cơ xăng 1.6L DOHC (107 HP, 150 Nm) nằm ngang cầu trước kết hợp hộp số 5MT, treo trước MacPherson, treo sau thanh xoắn để cân bằng tự trọng 1.370 kg, gầm 160 mm, cốp 450L và chuẩn Euro 4.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-chevyGold/50 transition">
+                        <span class="text-xs font-mono font-bold text-blue-400">KHÂU 02 • SẢN XUẤT (CKD)</span>
+                        <h4 class="text-base font-bold text-white mt-1 mb-2">Quy trình & Kiểm soát Chất lượng</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Tổ chức dây chuyền lắp ráp CKD tại nhà máy GM Việt Nam: lắp ghép đồng bộ cụm động cơ, hộp số sàn 5 cấp, hệ thống khung gầm, điện thân xe và kiểm định xuất xưởng đạt chuẩn toàn cầu.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-chevyGold/50 transition">
+                        <span class="text-xs font-mono font-bold text-emerald-400">KHÂU 03 • KHAI THÁC</span>
+                        <h4 class="text-base font-bold text-white mt-1 mb-2">Vận hành An toàn & Tiết kiệm</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Hướng dẫn người lái phối hợp nhịp nhàng côn – ga – số từ cấp 1 đến 5 (khi đi phố đông hoặc khởi hành ngang dốc) và duy trì áp suất lốp chuẩn 205/60R16 (32 PSI) để xe ổn định, tiết kiệm nhiên liệu.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-chevyGold/50 transition">
+                        <span class="text-xs font-mono font-bold text-amber-400">KHÂU 04 • BẢO TRÌ</span>
+                        <h4 class="text-base font-bold text-white mt-1 mb-2">Chẩn đoán & Bảo dưỡng Định kỳ</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Xây dựng quy trình bảo dưỡng dây đai cam, chẩn đoán hệ thống phun xăng đa điểm – đánh lửa – cảm biến – ECU khi xe rung giật/hao xăng, cũng như bảo dưỡng ly hợp thủy lực, hộp số 5MT và phanh đĩa/ABS.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER HỌC THUẬT TRANG TRỌNG                                          -->
+    <!-- ===================================================================== -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800/80">
+                <div class="md:col-span-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-vluRed flex items-center justify-center text-white font-extrabold text-sm">VLU</div>
+                        <div>
+                            <div class="text-sm font-bold text-white uppercase">Trường Đại Học Văn Lang</div>
+                            <div class="text-xs text-slate-400">Khoa Kỹ Thuật Ô Tô • Ngành Công Nghệ Kỹ Thuật Ô Tô</div>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+                        <strong>Đề tài Tiểu luận cuối kỳ:</strong> Nghiên cứu một mẫu ô tô du lịch sử dụng động cơ xăng tại Việt Nam (Chevrolet Cruze LT 1.6L 2017).
+                    </p>
+                    <p class="text-xs text-slate-400 italic">
+                        Lời tri ân chân thành gửi đến quý Thầy/Cô Khoa Kỹ thuật Ô tô – Trường Đại học Văn Lang, đặc biệt là Giảng viên hướng dẫn <strong>Th.S Đoàn Thanh Sơn</strong> đã tận tâm định hướng trong suốt quá trình thực hiện đề tài.
+                    </p>
+                </div>
+
+                <div class="md:col-span-5 rounded-2xl bg-slate-900/90 border border-slate-800 p-5 space-y-2">
+                    <div class="text-xs font-mono uppercase tracking-wider text-chevyGold font-bold">Thông tin Tác giả Thực hiện</div>
+                    <div class="text-base font-extrabold text-white">Sinh viên: Ngô Minh Triết</div>
+                    <div class="text-sm font-mono text-slate-200">MSSV: <span class="text-chevyGold font-bold">2675102050650</span></div>
+                    <div class="text-xs text-slate-300">Ngành: Công nghệ Kỹ thuật Ô tô – Khoa Kỹ thuật Ô tô</div>
+                    <div class="text-xs text-slate-300">Giảng viên hướng dẫn: <strong class="text-white">Th.S Đoàn Thanh Sơn</strong></div>
+                    <div class="text-xs text-slate-400 pt-1 border-t border-slate-800">TP. Hồ Chí Minh, năm 2026</div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <div>© 2026 Ngô Minh Triết (2675102050650) • Chuyên đề Kỹ thuật Ô tô - Chevrolet Cruze LT 1.6L 2017.</div>
+                <a href="#top" class="text-slate-400 hover:text-chevyGold transition font-medium flex items-center gap-1">
+                    <span>Về đầu trang</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC                                            -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. Điều khiển Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Chuyển đổi Tab Bảng Thông số Kỹ thuật
+        function switchSpecTab(tabName) {
+            const buttons = document.querySelectorAll('.spec-tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-chevyGold', 'text-darkBg');
+                btn.classList.add('text-slate-300', 'hover:bg-slate-800');
+            });
+
+            const activeBtn = document.getElementById('tab-spec-' + tabName);
+            activeBtn.classList.add('bg-chevyGold', 'text-darkBg');
+            activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+
+            const tablePanel = document.getElementById('panel-spec-table');
+            const fuelPanel = document.getElementById('panel-spec-fuel');
+            const chassisRows = document.querySelectorAll('.chassis-row');
+
+            if (tabName === 'fuel') {
+                tablePanel.classList.add('hidden');
+                fuelPanel.classList.remove('hidden');
+            } else {
+                fuelPanel.classList.add('hidden');
+                tablePanel.classList.remove('hidden');
+
+                if (tabName === 'power') {
+                    chassisRows.forEach(row => row.classList.add('hidden'));
+                } else {
+                    chassisRows.forEach(row => row.classList.remove('hidden'));
+                }
+            }
+        }
+
+        // 3. Tương tác Sơ đồ Luồng Công suất (6 cụm)
+        const powertrainData = [
+            {
+                title: "01. Động cơ xăng 1.6L DOHC (1.598 cc)",
+                tag: "Đặt ngang phía trước",
+                desc: "Trên khung gầm Delta II của thế hệ J300, cụm động cơ 1.6L 4 xi-lanh thẳng hàng bố trí nằm ngang phía trước giúp rút ngắn đường truyền công suất, tối ưu không gian cabin. Tạo ra công suất 107 HP @ 6.000 rpm và mô-men xoắn 150 Nm @ 4.000 rpm truyền qua trục khuỷu và bánh đà tới bộ ly hợp."
+            },
+            {
+                title: "02. Ly hợp Ma sát khô Dẫn động Thủy lực",
+                tag: "Đĩa ma sát • Bàn ép • Bi T",
+                desc: "Cầu nối cơ khí giữa bánh đà động cơ và trục sơ cấp hộp số. Đĩa ma sát tích hợp lò xo giảm chấn xoắn; bàn ép sử dụng lò xo màng tạo lực kẹp liên tục; hệ thống dẫn động thủy lực (xi-lanh chính và xi-lanh cắt/bi T) giúp giảm lực đạp côn và giữ cảm giác chân côn ổn định."
+            },
+            {
+                title: "03. Hộp số sàn 5 cấp (5MT)",
+                tag: "5 cấp tiến + 1 số lùi",
+                desc: "Đặt ngang đồng bộ cầu trước, gồm trục sơ cấp, trục thứ cấp, cơ cấu sang số (cáp điều khiển, trục trượt, càng cua) và bộ đồng tốc (Synchronizer) san bằng tốc độ góc trước khi khóa bánh răng, giúp sang số tiến 1–5 êm ái không nghiến răng. Số 1 tạo lực kéo lớn nhất khởi hành/leo dốc, số 5 tiết kiệm vòng tua đường trường."
+            },
+            {
+                title: "04. Bộ Vi sai Cầu trước",
+                tag: "Tích hợp cụm hộp số",
+                desc: "Nhận mô-men xoắn từ trục thứ cấp qua cặp bánh răng truyền lực chính, phân chia mô-men sang hai bán trục trái và phải. Cho phép bánh xe phía ngoài cua quay nhanh hơn bánh phía trong cua khi rẽ, hạn chế trượt lê lốp và giảm ứng suất xoắn."
+            },
+            {
+                title: "05. Bán trục Dẫn động & Khớp Đồng tốc (CV Joint)",
+                tag: "Khớp trong & Khớp ngoài",
+                desc: "Hai bán trục trái/phải truyền mô-men từ vi sai tới moay-ơ bánh trước. Trang bị khớp đồng tốc (CV joint) kèm chụp bụi cao su giúp truyền chuyển động quay đều đặn ngay cả khi bánh trước nhún theo treo MacPherson và xoay góc đánh lái."
+            },
+            {
+                title: "06. Hai Bánh xe Cầu trước Chủ động",
+                tag: "Lốp 205/60R16 • Mâm 16 inch",
+                desc: "Biến mô-men xoắn quay thành lực kéo tiếp xúc mặt đường. Nhờ dồn khối lượng động cơ và hộp số ngay phía trước, xe có độ bám đường tốt khi xuất phát hoặc đi đường trơn trượt, không cần trục các-đăng hay cầu sau như xe RWD."
+            }
+        ];
+
+        function selectPowerNode(index) {
+            const buttons = document.querySelectorAll('.power-node-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.remove('border-slate-700', 'bg-slate-900/90');
+                    btn.classList.add('border-chevyGold', 'bg-chevyGold/15');
+                } else {
+                    btn.classList.add('border-slate-700', 'bg-slate-900/90');
+                    btn.classList.remove('border-chevyGold', 'bg-chevyGold/15');
+                }
+            });
+
+            const item = powertrainData[index];
+            document.getElementById('pdetail-title').textContent = item.title;
+            document.getElementById('pdetail-tag').textContent = item.tag;
+            document.getElementById('pdetail-desc').textContent = item.desc;
+        }
+
+        // 4. Mô phỏng 3 Trạng thái Làm việc của Ly hợp
+        function setClutchState(state) {
+            const btns = document.querySelectorAll('.clutch-btn');
+            btns.forEach(b => {
+                b.className = "clutch-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+            });
+
+            const disc = document.getElementById('svg-clutch-disc');
+            const plate = document.getElementById('svg-pressure-plate');
+            const bearing = document.getElementById('svg-release-bearing');
+            const arrow = document.getElementById('svg-power-arrow');
+            const badge = document.getElementById('clutch-status-badge');
+            const title = document.getElementById('clutch-state-title');
+            const desc = document.getElementById('clutch-state-desc');
+
+            if (state === 'engaged') {
+                document.getElementById('clutch-btn-engaged').className = "clutch-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition";
+                disc.style.transform = "translateX(0px)";
+                plate.style.transform = "translateX(0px)";
+                bearing.style.transform = "translateX(0px)";
+                arrow.setAttribute('stroke', '#10B981');
+                arrow.setAttribute('stroke-dasharray', 'none');
+
+                badge.className = "px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400";
+                badge.textContent = "TRUYỀN 100% MÔ-MEN XOẮN";
+                title.textContent = "1. Trạng thái đóng ly hợp (Nhả hoàn toàn bàn đạp ly hợp)";
+                desc.textContent = "Lò xo màng của bàn ép đẩy mâm ép kẹp chặt đĩa ma sát vào bánh đà. Toàn bộ mô-men xoắn từ trục khuỷu 1.6L (150 Nm tại 4.000 vòng/phút) được truyền qua lực ma sát tới đĩa ma sát, đi vào trục sơ cấp hộp số sàn 5 cấp 5MT và tiếp tục dẫn động ra hai bánh trước.";
+            } else if (state === 'disengaged') {
+                document.getElementById('clutch-btn-disengaged').className = "clutch-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-red-500 text-white transition";
+                disc.style.transform = "translateX(8px)";
+                plate.style.transform = "translateX(16px)";
+                bearing.style.transform = "translateX(-12px)";
+                arrow.setAttribute('stroke', '#EF4444');
+                arrow.setAttribute('stroke-dasharray', '4 4');
+
+                badge.className = "px-2.5 py-0.5 rounded text-xs font-bold bg-red-500/20 text-red-400";
+                badge.textContent = "NGẮT DÒNG CÔNG SUẤT (SANG SỐ / DỪNG XE)";
+                title.textContent = "2. Trạng thái ngắt ly hợp (Đạp hết bàn đạp ly hợp)";
+                desc.textContent = "Lực chân tác động lên xi-lanh chính tạo áp suất thủy lực đẩy qua đường ống tới xi-lanh cắt. Bi T tì vào tâm lò xo màng làm đầu trong lò xo dịch chuyển vào trong và kéo mâm ép nhả lực kẹp khỏi đĩa ma sát; dòng mô-men từ động cơ tới hộp số được cắt đứt để người lái sang số hoặc dừng xe mà không tắt máy.";
+            } else if (state === 'slipping') {
+                document.getElementById('clutch-btn-slipping').className = "clutch-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition";
+                disc.style.transform = "translateX(3px)";
+                plate.style.transform = "translateX(7px)";
+                bearing.style.transform = "translateX(-5px)";
+                arrow.setAttribute('stroke', '#FBBF24');
+                arrow.setAttribute('stroke-dasharray', '8 3');
+
+                badge.className = "px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300";
+                badge.textContent = "TRƯỢT CÓ KIỂM SOÁT (KHỞI HÀNH ÊM ÁI)";
+                title.textContent = "3. Trạng thái trượt có kiểm soát (Nửa côn / Rà côn khi khởi hành)";
+                desc.textContent = "Khi người lái nhả từ từ bàn đạp ly hợp, áp suất thủy lực giảm dần và lực ép của bàn ép tăng lên từ từ, cho phép đĩa ma sát trượt nhẹ có kiểm soát trên bề mặt bánh đà để xe tăng tốc êm ái mà không bị giật cục hay chết máy.";
+            }
+        }
+    </script>
+</body>
+</html>
